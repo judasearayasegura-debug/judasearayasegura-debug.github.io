@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia - Osteria Fainá</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #1a1a1a;
+            --color-secondary: #c9a227;
+            --color-accent: #8b0000;
+            --color-bg: #faf8f3;
+            --color-text: #333;
+            --color-cream: #f5f0e8;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+        }
+
+        /* Navegación */
+        .nav {
+            position: sticky;
+            top: 0;
+            background: rgba(250, 248, 243, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .nav-back {
+            color: var(--color-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-back:hover {
+            color: var(--color-secondary);
+        }
+
+        /* Header de página */
+        .page-header {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--color-secondary);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+
+        /* Contenido principal */
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        /* Sección intro */
+        .intro-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            color: var(--color-text);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .year-badge {
+            display: inline-block;
+            background: var(--color-secondary);
+            color: var(--color-primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 1.5rem 0;
+        }
+
+        /* Tarjeta de historia */
+        .story-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            color: var(--color-secondary);
+            opacity: 0.1;
+            line-height: 1;
+        }
+
+        .story-text {
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .story-text:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #2a2a2a 100%);
+            color: #fff;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '✦';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-secondary);
+            color: var(--color-primary);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .highlight-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .highlight-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* Ingredientes */
+        .ingredients-section {
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .ingredients-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .ingredients-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .ingredient-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ingredient-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--color-cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 2px solid var(--color-secondary);
+        }
+
+        .ingredient-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        /* Cita final */
+        .quote-section {
+            text-align: center;
+            margin: 4rem 0;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(201, 162, 39, 0.3);
+            border-bottom: 1px solid rgba(201, 162, 39, 0.3);
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--color-secondary);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Botón volver */
+        .back-section {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--color-secondary);
+            color: var(--color-primary);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--color-secondary);
+        }
+
+        .btn-back:hover {
+            background: transparent;
+            color: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--color-primary);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-secondary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .story-card, .highlight-box, .ingredients-section {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            .story-card {
+                padding: 2rem 1.5rem;
+            }
+            .story-text {
+                text-align: left;
+            }
+            .ingredients-grid {
+                gap: 1rem;
+            }
+            .quote-text {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="index.html" class="nav-back">← Volver</a>
+            <a href="index.html" class="nav-logo">Osteria Fainá</a>
+            <div style="width: 60px;"></div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <h1 class="page-title">Historia de la Fainá</h1>
+        <p class="page-subtitle">El origen de una tradición gastronómica centenaria</p>
+    </header>
+
+    <!-- Contenido -->
+    <main class="content">
+        
+        <!-- Intro -->
+        <section class="intro-section">
+            <div class="year-badge">1284 d.C.</div>
+            <p class="intro-text">
+                Este plato tradicional tiene raíces muy antiguas. Una leyenda cuenta que nació por casualidad 
+                en el año 1284, cuando Génova derrotó a Pisa en la batalla de Meloria.
+            </p>
+        </section>
+
+        <!-- Historia -->
+        <article class="story-card">
+            <p class="story-text">
+                Las embarcaciones genovesas, cargadas con remeros cautivos, se vieron envueltas en una 
+                tormenta y en el bullicio se derramaron barriles de aceite y bolsas de garbanzos, 
+                empapándose de agua salada.
+            </p>
+            
+            <p class="story-text">
+                Dada la situación, se recuperó lo posible de lo derramado y los marineros recibieron 
+                tazones con un puré de garbanzos y aceite. Algunos dejaron la mezcla al sol porque se 
+                negaron a comerla, así fue como al día siguiente encontraron que el sol secó y convirtió 
+                la mezcolanza en una especie de panqueque.
+            </p>
+            
+            <p class="story-text">
+                Cuando probaron aquello, conducidos por el hambre, se sorprendieron al descubrir su delicia. 
+                De vuelta en tierra firme, los genoveses se dieron a la tarea de mejorar el invento improvisado, 
+                cocinando el puré en horno.
+            </p>
+        </article>
+
+        <!-- Highlight -->
+        <div class="highlight-box">
+            <h2 class="highlight-title">"El Oro de Pisa"</h2>
+            <p class="highlight-text">
+                El resultado complació y para depreciar al derrotado, fue llamado "el oro de Pisa". 
+                Estos son los orígenes de nueva tradición gastronómica, que realza los ingredientes simples.
+            </p>
+        </div>
+
+        <!-- Ingredientes -->
+        <section class="ingredients-section">
+            <h3 class="ingredients-title">Los Cuatro Pilares de la Fainá</h3>
+            <div class="ingredients-grid">
+                <div class="ingredient-item">
+                    <div class="ingredient-icon">🌾</div>
+                    <span class="ingredient-name">Harina de Garbanzos</span>
+                </div>
+                <div class="ingredient-item">
+                    <div class="ingredient-icon">💧</div>
+                    <span class="ingredient-name">Agua</span>
+                </div>
+                <div class="ingredient-item">
+                    <div class="ingredient-icon">🫒</div>
+                    <span class="ingredient-name">Aceite de Oliva</span>
+                </div>
+                <div class="ingredient-item">
+                    <div class="ingredient-icon">🧂</div>
+                    <span class="ingredient-name">Sal Marina</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cita -->
+        <section class="quote-section">
+            <p class="quote-text">"Simplicity is the ultimate sophistication"</p>
+            <p class="quote-author">— Leonardo da Vinci</p>
+        </section>
+
+        <!-- Botón volver -->
+        <div class="back-section">
+            <a href="index.html" class="btn-back">← Volver al Inicio</a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">Osteria Fainá</div>
+        <p>Auténtica cocina italiana desde 1284</p>
+        <p style="margin-top: 0.5rem;">📍 Favorita Sur, 10110 | 📞 4033-5591</p>
+    </footer>
+
+</body>
+</html>

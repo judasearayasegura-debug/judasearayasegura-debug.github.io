@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - Osteria Fainá</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #1a1a1a;
+            --color-secondary: #c9a227;
+            --color-accent: #8b0000;
+            --color-bg: #faf8f3;
+            --color-text: #333;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+        }
+
+        /* Header fijo */
+        .header {
+            background: var(--color-primary);
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .back-btn:hover {
+            opacity: 1;
+        }
+
+        /* Navegación de secciones */
+        .section-nav {
+            background: #fff;
+            padding: 1rem;
+            position: sticky;
+            top: 60px;
+            z-index: 99;
+            border-bottom: 1px solid #eee;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .section-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: nowrap;
+        }
+
+        .section-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--color-secondary);
+            background: transparent;
+            color: var(--color-primary);
+            border-radius: 25px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .section-btn:hover,
+        .section-btn.active {
+            background: var(--color-secondary);
+            color: var(--color-primary);
+        }
+
+        /* Contenido del menú */
+        .menu-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .menu-section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 140px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--color-secondary);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--color-primary);
+        }
+
+        .section-subtitle {
+            color: #666;
+            font-style: italic;
+            margin-top: 0.3rem;
+        }
+
+        /* Items del menú */
+        .menu-item {
+            background: #fff;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--color-secondary);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--color-accent);
+            font-size: 1.1rem;
+        }
+
+        .item-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .item-tags {
+            margin-top: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        /* Especial Fainá */
+        .faina-box {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #d4af37 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            color: var(--color-primary);
+        }
+
+        .faina-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .faina-box p {
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .faina-options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .faina-item {
+            background: rgba(255,255,255,0.9);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .faina-item-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+        }
+
+        /* Historia */
+        .history-box {
+            background: var(--color-primary);
+            color: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .history-box h3 {
+            color: var(--color-secondary);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .history-box p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .menu-content {
+                padding: 1rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .item-header {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="back-btn">← Volver</a>
+            <a href="index.html" class="logo">Osteria Fainá</a>
+            <div style="width: 60px;"></div>
+        </div>
+    </header>
+
+    <!-- Navegación de secciones -->
+    <nav class="section-nav">
+        <div class="nav-container">
+            <button class="section-btn active" onclick="scrollToSection('entradas')">Entradas</button>
+            <button class="section-btn" onclick="scrollToSection('sopas')">Sopas</button>
+            <button class="section-btn" onclick="scrollToSection('faina')">Fainá</button>
+            <button class="section-btn" onclick="scrollToSection('pizzas')">Pizzas</button>
+            <button class="section-btn" onclick="scrollToSection('fuertes')">Platos Fuertes</button>
+            <button class="section-btn" onclick="scrollToSection('focaccia')">Focaccia</button>
+            <button class="section-btn" onclick="scrollToSection('desayunos')">Desayunos</button>
+            <button class="section-btn" onclick="scrollToSection('cafeteria')">Cafetería</button>
+            <button class="section-btn" onclick="scrollToSection('postres')">Postres</button>
+        </div>
+    </nav>
+
+    <!-- Contenido -->
+    <main class="menu-content">
+
+        <!-- Historia -->
+        <div class="history-box">
+            <h3>Historia de la Farinata o Fainá</h3>
+            <p>Este plato tradicional tiene raíces muy antiguas. Una leyenda cuenta que nació por casualidad en 1284, cuando Génova derrotó a Pisa en la batalla de Meloria.</p>
+            <p>Las embarcaciones genovesas, cargadas con remeros cautivos, se vieron envueltas en una tormenta y en el bullicio se derramaron barriles de aceite y bolsas de garbanzos, empapándose de agua salada.</p>
+            <p>Dada la situación, se recuperó lo posible de lo derramado y los marineros recibieron tazones con un puré de garbanzos y aceite. Algunos dejaron la mezcla al sol porque se negaron a comerla, así fue como al día siguiente encontraron que el sol secó y convirtió la mezcolanza en una especie de panqueque.</p>
+            <p style="color: var(--color-secondary); font-weight: 700; text-align: center; margin-top: 1rem;">"El oro de Pisa"</p>
+        </div>
+
+        <!-- Entradas -->
+        <section class="menu-section" id="entradas">
+            <div class="section-header">
+                <h2 class="section-title">🥖 Entradas</h2>
+                <p class="section-subtitle">Antipasti della casa</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Sgabei con Embutidos y Quesos</span>
+                    <span class="item-price">₡6,500</span>
+                </div>
+                <p class="item-description">Crujiente masa frita servida con embutidos y quesos selectos</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Bruschetta Tomate</span>
+                    <span class="item-price">₡4,000</span>
+                </div>
+                <p class="item-description">Delicioso pan de osteria con tomate, queso ahumado y albahaca fresca</p>
+                <div class="item-tags"><span class="tag">Vegetariano</span></div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Bruschetta Atún y Cebolla</span>
+                    <span class="item-price">₡4,000</span>
+                </div>
+                <p class="item-description">Pan de osteria con atún fresco y cebolla caramelizada</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Torta de Verdura y Ensalada</span>
+                    <span class="item-price">₡5,500</span>
+                </div>
+                <p class="item-description">Suave pastel de verduras horneadas acompañado de ensalada fresca</p>
+                <div class="item-tags"><span class="tag">Vegetariano</span></div>
+            </div>
+        </section>
+
+        <!-- Sopas -->
+        <section class="menu-section" id="sopas">
+            <div class="section-header">
+                <h2 class="section-title">🍲 Zuppe de Osteria</h2>
+                <p class="section-subtitle">Sopas tradicionales</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Mesciúa</span>
+                    <span class="item-price">₡4,900</span>
+                </div>
+                <p class="item-description">Sopa de garbanzos, frijoles y grano farro. Receta de la Liguria</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Minestrone a la Genovese</span>
+                    <span class="item-price">₡4,900</span>
+                </div>
+                <p class="item-description">Sopa de verduras frescas con salsa de albahaca genovesa</p>
+                <div class="item-tags"><span class="tag">Vegetariano</span></div>
+            </div>
+        </section>
+
+        <!-- Fainá Especial -->
+        <section class="menu-section" id="faina">
+            <div class="faina-box">
+                <h3>🥘 Fainá (Farinata)</h3>
+                <p>Plato típico de la ciudad del Golfo de los Poetas<br>Hecho con harina de garbanzos, agua, aceite y sal</p>
+                
+                <div class="faina-options">
+                    <div class="faina-item">
+                        <div class="faina-item-header">
+                            <span>Fainá "Portivene" (4 personas)</span>
+                            <span>₡11,900</span>
+                        </div>
+                        <p style="font-size: 0.85rem; margin-top: 0.3rem;">Bandeja de cobre con 8 gustos diferentes</p>
+                    </div>
+                    
+                    <div class="faina-item">
+                        <div class="faina-item-header">
+                            <span>Fainá "Portivene" Porción</span>
+                            <span>₡6,900</span>
+                        </div>
+                    </div>
+
+                    <div class="faina-item">
+                        <div class="faina-item-header">
+                            <span>Fainá "del Prione"</span>
+                            <span>₡6,900</span>
+                        </div>
+                        <p style="font-size: 0.85rem; margin-top: 0.3rem;">Al gusto de cebolla o "Muscoli" (Mejillones)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pizzas -->
+        <section class="menu-section" id="pizzas">
+            <div class="section-header">
+                <h2 class="section-title">🍕 Pizza de Osteria</h2>
+                <p class="section-subtitle">Recomendado para dos personas</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Pizza San Giuseppe</span>
+                    <span class="item-price">₡9,500</span>
+                </div>
+                <p class="item-description">Salsa de tomate, mozzarella y porchetta toscana</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Pizza Osteria</span>
+                    <span class="item-price">₡8,500</span>
+                </div>
+                <p class="item-description">Salsa de tomate, mozzarella, tomate cherry y prosciutto crudo</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Pizza Fezzano</span>
+                    <span class="item-price">₡8,500</span>
+                </div>
+                <p class="item-description">Salsa de tomate, mozzarella, atún, cebolla, anchoas y tomate cherry</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Pizza Le Grazie</span>
+                    <span class="item-price">₡7,600</span>
+                </div>
+                <p class="item-description">Salsa de tomate, mozzarella, tocineta, chile dulce y hongos</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Pizza Cadimare</span>
+                    <span class="item-price">₡7,000</span>
+                </div>
+                <p class="item-description">Salsa de tomate, mozzarella, hongos, berenjena y zuquine</p>
+                <div class="item-tags"><span class="tag">Vegetariano</span></div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Pizza Marola</span>
+                    <span class="item-price">₡7,500</span>
+                </div>
+                <p class="item-description">Salsa de tomate, mozzarella, salame piccante y verduras</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Pizza Margherita</span>
+                    <span class="item-price">₡6,200</span>
+                </div>
+                <p class="item-description">La clásica: salsa de tomate, mozzarella y albahaca fresca</p>
+                <div class="item-tags"><span class="tag">Vegetariano</span><span class="tag">Clásica</span></div>
+            </div>
+        </section>
+
+        <!-- Platos Fuertes -->
+        <section class="menu-section" id="fuertes">
+            <div class="section-header">
+                <h2 class="section-title">🍝 Platos Fuertes</h2>
+                <p class="section-subtitle">Piatti principali</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Gnocchi de Osteria</span>
+                    <span class="item-price">₡6,500</span>
+                </div>
+                <p class="item-description">Ñoquis caseros con salsa especial de la casa</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Tortello de Papas</span>
+                    <span class="item-price">₡7,200</span>
+                </div>
+                <p class="item-description">Con salsiccia y gorgonzola</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Pansotto Queso Ricotta y Espinacas</span>
+                    <span class="item-price">₡6,900</span>
+                </div>
+                <p class="item-description">En salsa de nueces</p>
+                <div class="item-tags"><span class="tag">Vegetariano</span></div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Ravioles en Salsa Boloñesa</span>
+                    <span class="item-price">₡6,900</span>
+                </div>
+                <p class="item-description">Pasta rellena con ragú tradicional</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Lasaña a la Boloñesa</span>
+                    <span class="item-price">₡6,800</span>
+                </div>
+                <p class="item-description">Capas de pasta con ragú y bechamel gratinadas</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Berenjena a la Parmigiana</span>
+                    <span class="item-price">₡5,800</span>
+                </div>
+                <p class="item-description">Berenjenas gratinadas con queso parmesano y salsa de tomate</p>
+                <div class="item-tags"><span class="tag">Vegetariano</span></div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Lasagnette con Hongos Porcino y Camarones</span>
+                    <span class="item-price">₡8,400</span>
+                </div>
+                <p class="item-description">Lasaña con hongos porcini y camarones frescos</p>
+            </div>
+        </section>
+
+        <!-- Focaccia -->
+        <section class="menu-section" id="focaccia">
+            <div class="section-header">
+                <h2 class="section-title">🥪 Focaccia Ligure</h2>
+                <p class="section-subtitle">Sandwiches italianos</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Monterosso</span>
+                    <span class="item-price">₡4,600</span>
+                </div>
+                <p class="item-description">Anchoas, lechuga y tomate</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Vernazza</span>
+                    <span class="item-price">₡4,200</span>
+                </div>
+                <p class="item-description">Berenjena, lechuga, tomate y cebolla</p>
+                <div class="item-tags"><span class="tag">Vegetariano</span></div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Corniglia</span>
+                    <span class="item-price">₡4,400</span>
+                </div>
+                <p class="item-description">Mortadella y tomate</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Manarola</span>
+                    <span class="item-price">₡4,800</span>
+                </div>
+                <p class="item-description">Prosciutto crudo, queso y tomate</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Riomaggiore</span>
+                    <span class="item-price">₡4,400</span>
+                </div>
+                <p class="item-description">Zuquine, queso y salame</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">San Giuseppe</span>
+                    <span class="item-price">₡5,200</span>
+                </div>
+                <p class="item-description">Porchetta, tomate y cebolla</p>
+            </div>
+        </section>
+
+        <!-- Desayunos -->
+        <section class="menu-section" id="desayunos">
+            <div class="section-header">
+                <h2 class="section-title">☕ Desayunos Italianos</h2>
+                <p class="section-subtitle">Colazione</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Fabiano</span>
+                    <span class="item-price">₡3,900</span>
+                </div>
+                <p class="item-description">Crepes con chocolate o crema y fruta fresca. Incluye jugo o café</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Canaletto</span>
+                    <span class="item-price">₡3,500</span>
+                </div>
+                <p class="item-description">Croissant y cappuccino</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Colli</span>
+                    <span class="item-price">₡3,500</span>
+                </div>
+                <p class="item-description">Focaccia y cappuccino</p>
+            </div>
+        </section>
+
+        <!-- Cafetería -->
+        <section class="menu-section" id="cafeteria">
+            <div class="section-header">
+                <h2 class="section-title">☕ Cafetería</h2>
+                <p class="section-subtitle">Caffè e bevande</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Café Espresso</span>
+                    <span class="item-price">₡1,100</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Café Americano</span>
+                    <span class="item-price">₡1,300</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Cappuccino</span>
+                    <span class="item-price">₡1,600</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Café con Leche</span>
+                    <span class="item-price">₡1,400</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Café Descafeinado</span>
+                    <span class="item-price">₡1,300</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Té</span>
+                    <span class="item-price">₡1,300</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Bebidas</span>
+                    <span class="item-price">₡1,700</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Jugo Natural</span>
+                    <span class="item-price">₡1,800</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Postres -->
+        <section class="menu-section" id="postres">
+            <div class="section-header">
+                <h2 class="section-title">🍰 Postres</h2>
+                <p class="section-subtitle">Dolci della casa</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Torta di Riso Carrarina</span>
+                    <span class="item-price">₡3,700</span>
+                </div>
+                <p class="item-description">Gustoso pastel de arroz dulce</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Tortino al Chocolate Amargo</span>
+                    <span class="item-price">₡3,700</span>
+                </div>
+                <p class="item-description">Soufflé al chocolate con crema pastelera</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Profiteroles</span>
+                    <span class="item-price">₡3,700</span>
+                </div>
+                <p class="item-description">Bola de crema pastelera recubierta de chocolate</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Helado Nutella</span>
+                    <span class="item-price">₡3,700</span>
+                </div>
+                <p class="item-description">Cremoso helado de Nutella</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Zuppa Inglese</span>
+                    <span class="item-price">₡3,700</span>
+                </div>
+                <p class="item-description">Gustoso pastel de chantilly, savoiardi y amaretti</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Semifrío con Amaretto</span>
+                    <span class="item-price">₡3,700</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Tiramisú</span>
+                    <span class="item-price">₡3,700</span>
+                </div>
+                <p class="item-description">El clásico italiano con mascarpone y café</p>
+                <div class="item-tags"><span class="tag">Clásico</span></div>
+            </div>
+        </section>
+
+        <!-- Footer info -->
+        <div style="text-align: center; padding: 3rem 1rem; color: #666; border-top: 2px solid var(--color-secondary); margin-top: 2rem;">
+            <p style="font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--color-primary); margin-bottom: 1rem;">Osteria Fainá</p>
+            <p>📍 San José, Favorita Sur, 10110</p>
+            <p>📞 4033-5591 | 📱 7189-8483</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">Abierto hasta las 10:00 p.m.</p>
+        </div>
+
+    </main>
+
+    <script>
+        // Scroll suave a secciones
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                
+                // Actualizar botón activo
+                document.querySelectorAll('.section-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+        }
+
+        // Detectar sección visible al hacer scroll
+        const sections = document.querySelectorAll('.menu-section');
+        const navButtons = document.querySelectorAll('.section-btn');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick').includes(current)) {
+                    btn.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
